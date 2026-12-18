@@ -1,0 +1,4 @@
+const router=require('express').Router();const db=require('../config/db');const {requireAuth}=require('../middleware/auth');const {text,phoneRe}=require('../utils/validate');router.use(requireAuth);
+router.get('/',async(req,res,next)=>{try{const [r]=await db.execute('SELECT id,name,email,phone,created_at FROM users WHERE id=?',[req.session.user.id]);res.json({success:true,data:r[0]});}catch(e){next(e);}});
+router.patch('/',async(req,res,next)=>{try{const {name,phone}=req.body||{};if(!text(name,100)||(phone && !phoneRe.test(phone)))return res.status(400).json({success:false,message:'Enter a valid name and phone number.'});await db.execute('UPDATE users SET name=?,phone=? WHERE id=?',[name.trim(),typeof phone==='string'?phone.trim():null,req.session.user.id]);req.session.user.name=name.trim();res.json({success:true});}catch(e){next(e);}});
+module.exports=router;
