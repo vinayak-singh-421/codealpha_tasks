@@ -1,0 +1,1 @@
+No screenshots are included because this build environment does not provide a verified interactive browser capture workflow. Capture genuine screenshots after running Taskora locally with a configured MySQL database.

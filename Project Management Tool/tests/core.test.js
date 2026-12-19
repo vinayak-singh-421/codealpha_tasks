@@ -1,0 +1,4 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+test('Taskora project metadata is defined',()=>{const p=require('../package.json');assert.equal(p.name,'taskora-project-management-tool');assert.ok(p.scripts.start);});
+test('database schema defines all required entities',()=>{const fs=require('node:fs');const s=fs.readFileSync(require('node:path').join(__dirname,'../database/schema.sql'),'utf8');for(const table of ['users','projects','project_members','tasks','notifications'])assert.match(s,new RegExp('CREATE TABLE IF NOT EXISTS '+table));});
+test('frontend required pages exist',()=>{const fs=require('node:fs');for(const f of ['index.html','register.html','login.html','dashboard.html','projects.html','project-details.html','create-project.html','tasks.html','create-task.html','calendar.html','team.html','profile.html','settings.html'])assert.ok(fs.existsSync(require('node:path').join(__dirname,'../frontend',f)),f);});
